@@ -6,7 +6,7 @@ import { Error as Err } from 'src/types/error';
 export declare class RoomModel {
     private knex;
     constructor();
-    getRoomsBy(trx: Knex.Transaction, by: {}): Promise<any[] | Err>;
+    getRoomsBy(trx: Knex.Transaction, by: {}): Promise<Err | any[]>;
     getRoomBy(trx: Knex.Transaction, by: {}): Promise<any>;
     getRoomOnly(trx: Knex.Transaction, room_code: string): Promise<any>;
     getRoomDetail(trx: Knex.Transaction, by: {}): Promise<Err | any[]>;
@@ -36,7 +36,7 @@ export declare class RoomModel {
         loged_in_at?: string;
         loged_out_at?: string;
     }): Promise<any>;
-    deleteParticipantLoginMoves(trx: Knex.Transaction, participant_id: number): Promise<any[] | Err>;
+    deleteParticipantLoginMoves(trx: Knex.Transaction, participant_id: number): Promise<Err | any[]>;
     createMember(trx: Knex.Transaction, body: CreateMemberDto): Promise<any>;
     deleteMember(trx: Knex.Transaction, uid: number, room_code: string): Promise<any>;
     updateMember(trx: Knex.Transaction, uid: number, room_code: string, role: number): Promise<any>;

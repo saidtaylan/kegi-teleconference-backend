@@ -4,7 +4,7 @@ export declare class OnlineUser {
     private readonly redis;
     private readonly groupName;
     constructor(redis: Redis);
-    set(websocket: string, uid: "" | number): Promise<"OK" | Err>;
+    set(websocket: string, uid: "" | number): Promise<Err | "OK">;
     get(websocket: string): Promise<string | Err>;
     del(websocket: string): Promise<number | Err>;
 }

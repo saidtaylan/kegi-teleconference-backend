@@ -9,8 +9,8 @@ export declare class UserModel {
     private userDeviceReturningFields;
     constructor();
     selectUsersBy(trx: Knex.Transaction, data: {}): Promise<IUser[] | Err>;
-    selectUserBy(trx: Knex.Transaction, data: {}): Promise<IUser | Err>;
-    selectUserWithPassword(trx: Knex.Transaction, email: string): Promise<IUser | Err>;
+    selectUserBy(trx: Knex.Transaction, data: {}): Promise<Err | IUser>;
+    selectUserWithPassword(trx: Knex.Transaction, email: string): Promise<Err | IUser>;
     selectUserByVerificationtoken(trx: Knex.Transaction, token: string): Promise<IUser | Err>;
     create(trx: Knex.Transaction, dataToInsert: CreateUserDto, avatar: string): Promise<any>;
     update(trx: Knex.Transaction, id: number, dataToUpdate: {}): Promise<IUser | Err>;

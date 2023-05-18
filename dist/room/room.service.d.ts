@@ -17,14 +17,14 @@ export declare class RoomService {
     constructor(roomModel: RoomModel, userService: UserService);
     getRoomsBy(trx: Knex.Transaction, by: {}): Promise<IRoom[] | Err>;
     getRoomsUserMembered(trx: Knex.Transaction, uid: number): Promise<Err | IRoom[]>;
-    getRoomByCode(trx: Knex.Transaction, code: string): Promise<IRoom | Err>;
+    getRoomByCode(trx: Knex.Transaction, code: string): Promise<Err | IRoom>;
     getRoomDetail(trx: Knex.Transaction, code: string): Promise<any>;
     createRoom(trx: Knex.Transaction, data: CreateRoomDto & {
         owner: number;
     }): Promise<string | Err>;
-    updateRoom(trx: Knex.Transaction, code: string, dataToUpdate: UpdateRoomDto): Promise<IRoom | Err>;
+    updateRoom(trx: Knex.Transaction, code: string, dataToUpdate: UpdateRoomDto): Promise<Err | IRoom>;
     updateImage(trx: Knex.Transaction, room_code: string, image: any): Promise<true | Err>;
-    deleteRoom(trx: Knex.Transaction, room_code: string): Promise<IRoom | Err>;
+    deleteRoom(trx: Knex.Transaction, room_code: string): Promise<Err | IRoom>;
     getRoomSessions(trx: Knex.Transaction, room_code: string): Promise<Err | IRoomSession[]>;
     getRoomSessionDetail(trx: Knex.Transaction, session_id: number): Promise<any>;
     setRoomImageName(room_code: string, imageName: string): string;
