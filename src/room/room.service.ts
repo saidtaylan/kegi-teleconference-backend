@@ -212,7 +212,6 @@ export class RoomService {
     })
     return parsedParticipants
   }
-
   parseRoomSessionDetail(room: Array<IRoomSessionDetail>) {
     const parsedParticipants: any = {}
     parsedParticipants.code = room[0].code

@@ -14,24 +14,22 @@ const common_1 = require("@nestjs/common");
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 let JWTMiddleware = class JWTMiddleware {
     use(req, res, next) {
-        const authHeader = req.get("authorization");
-        if (authHeader) {
-            const token = authHeader.startsWith("Bearer ") ? authHeader.split(" ")[1] : null;
-            if (token) {
-                return jsonwebtoken_1.default.verify(token, process.env.JWT_SECRET, async (err, user) => {
-                    if (err) {
-                        if (err.name === 'TokenExpiredError') {
-                            throw new common_1.HttpException('TokenExpired', 401);
-                        }
-                        throw new common_1.HttpException("invalid token", 401);
+        var _a;
+        let accessToken;
+        accessToken = (_a = req.get("authorization")) === null || _a === void 0 ? void 0 : _a.split("Bearer ");
+        if (accessToken.length === 2) {
+            return jsonwebtoken_1.default.verify(accessToken[1], process.env.JWT_SECRET, async (err, user) => {
+                if (err) {
+                    if (err.name === 'TokenExpiredError') {
+                        throw new common_1.HttpException('TokenExpired', 401);
                     }
-                    req.user = user;
-                    next();
-                });
-            }
-            throw new common_1.HttpException('Invalid token', 401);
+                    throw new common_1.HttpException("invalid token", 401);
+                }
+                req.user = user;
+                next();
+            });
         }
-        throw new common_1.HttpException('authorization header is not exist', 400);
+        throw new common_1.HttpException('Invalid token', 401);
     }
 };
 JWTMiddleware = __decorate([
@@ -40,24 +38,23 @@ JWTMiddleware = __decorate([
 exports.JWTMiddleware = JWTMiddleware;
 let OptionalJWTMiddleware = class OptionalJWTMiddleware {
     use(req, res, next) {
-        const authHeader = req.get("authorization");
-        if (authHeader) {
-            const token = authHeader.startsWith("Bearer ") ? authHeader.split(" ")[1] : null;
-            if (token) {
-                return jsonwebtoken_1.default.verify(token, process.env.JWT_SECRET, async (err, user) => {
-                    if (err) {
-                        if (err.name === 'TokenExpiredError') {
-                            throw new common_1.HttpException('TokenExpired', 401);
-                        }
-                        throw new common_1.HttpException("invalid token", 401);
-                    }
-                    req.user = user;
-                    next();
-                });
-            }
+        var _a;
+        let accessToken;
+        accessToken = (_a = req.get("authorization")) === null || _a === void 0 ? void 0 : _a.split("Bearer ");
+        if (accessToken.length !== 2)
             next();
+        else {
+            return jsonwebtoken_1.default.verify(accessToken[1], process.env.JWT_SECRET, async (err, user) => {
+                if (err) {
+                    if (err.name === 'TokenExpiredError') {
+                        throw new common_1.HttpException('TokenExpired', 401);
+                    }
+                    throw new common_1.HttpException('Invalid token', 401);
+                }
+                req.user = user;
+                next();
+            });
         }
-        next();
     }
 };
 OptionalJWTMiddleware = __decorate([
