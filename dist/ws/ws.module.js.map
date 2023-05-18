@@ -1,0 +1,1 @@
+{"version":3,"file":"ws.module.js","sourceRoot":"","sources":["../../src/ws/ws.module.ts"],"names":[],"mappings":";;;;;;;;;AAAA,2CAAwC;AACxC,6CAAyC;AACzC,qDAAkD;AAClD,qDAAkD;AAClD,6CAAyC;AAMlC,IAAM,QAAQ,GAAd,MAAM,QAAQ;CAAI,CAAA;AAAZ,QAAQ;IAJpB,IAAA,eAAM,EAAC;QACJ,SAAS,EAAE,CAAC,sBAAS,EAAE,sBAAS,CAAC;QACjC,OAAO,EAAE,CAAC,wBAAU,EAAE,wBAAU,CAAC;KACpC,CAAC;GACW,QAAQ,CAAI;AAAZ,4BAAQ"}

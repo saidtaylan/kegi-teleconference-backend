@@ -1,0 +1,44 @@
+import './dto/room.dto';
+import type { Knex } from "knex";
+import { IRoomSessionDetail, IMember } from 'src/types/room';
+import { CreateRoomDto, AddParticipantDto, UpdateParticipantDto, CreateMemberDto } from './dto/room.dto';
+import { Error as Err } from 'src/types/error';
+export declare class RoomModel {
+    private knex;
+    constructor();
+    getRoomsBy(trx: Knex.Transaction, by: {}): Promise<any[] | Err>;
+    getRoomBy(trx: Knex.Transaction, by: {}): Promise<any>;
+    getRoomOnly(trx: Knex.Transaction, room_code: string): Promise<any>;
+    getRoomDetail(trx: Knex.Transaction, by: {}): Promise<Err | any[]>;
+    getParticipantById(trx: Knex.Transaction, participant_id: number): Promise<any>;
+    getParticipant(trx: Knex.Transaction, room_session_id: number): Promise<any>;
+    getParticipantsByOrder(trx: Knex.Transaction, room_session_id: number, orderBy: string, order: 'asc' | 'desc', count: number): Promise<Err | any[]>;
+    getParticipants(trx: Knex.Transaction, by: {}): Promise<Err | any[]>;
+    getParticipantsByRange(trx: Knex.Transaction, by: {}, field: string, range: Array<any>): Promise<Err | any[]>;
+    createRoom(trx: Knex.Transaction, body: CreateRoomDto): Promise<string | Err>;
+    createParticipant(trx: Knex.Transaction, data: AddParticipantDto): Promise<any>;
+    updateRoom(trx: Knex.Transaction, code: string, dataToUpdate: {}): Promise<any>;
+    updateParticipant(trx: Knex.Transaction, participant_id: number, dataToUpdate: UpdateParticipantDto): Promise<any>;
+    deleteRoom(trx: Knex.Transaction, code: string): Promise<any>;
+    deleteParticipant(trx: Knex.Transaction, participant_id: number): Promise<any>;
+    createRoomSession(trx: Knex.Transaction, room_code: string): Promise<any>;
+    updateRoomSession(trx: Knex.Transaction, room_session_id: number, dataToUpdate: {}): Promise<any>;
+    getLastGoingSession(trx: Knex.Transaction, by: {}): Promise<any>;
+    getRoomSession(trx: Knex.Transaction, room_session_id: number): Promise<any>;
+    getRoomSessionDetail(trx: Knex.Transaction, room_session_id: number): Promise<IRoomSessionDetail[] | Err>;
+    getRoomMember(trx: Knex.Transaction, room_code: string, uid: number): Promise<any>;
+    getRoomSessions(trx: Knex.Transaction, room_code: string, limit: number, order: "asc" | "desc"): Promise<Err | any[]>;
+    getParticipantLoginMoves(trx: Knex.Transaction, participant_id: number, order: "asc" | "desc"): Promise<Err>;
+    getParticipantLastLoginMovesByLimit(trx: Knex.Transaction, participant_id: number, order: "asc" | "desc", limit: number): Promise<Err>;
+    getRoomsUserParticipated(trx: Knex.Transaction, uid: number): Promise<any[] | Err>;
+    getRoomsUserMembered(trx: Knex.Transaction, uid: number): Promise<any[] | Err>;
+    createParticipantLoginMove(trx: Knex.Transaction, participant_id: number, data: {
+        loged_in_at?: string;
+        loged_out_at?: string;
+    }): Promise<any>;
+    deleteParticipantLoginMoves(trx: Knex.Transaction, participant_id: number): Promise<any[] | Err>;
+    createMember(trx: Knex.Transaction, body: CreateMemberDto): Promise<any>;
+    deleteMember(trx: Knex.Transaction, uid: number, room_code: string): Promise<any>;
+    updateMember(trx: Knex.Transaction, uid: number, room_code: string, role: number): Promise<any>;
+    getMember(trx: Knex.Transaction, room_code: string, uid: number): Promise<Err | IMember>;
+}

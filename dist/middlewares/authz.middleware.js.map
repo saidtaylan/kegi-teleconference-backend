@@ -1,0 +1,1 @@
+{"version":3,"file":"authz.middleware.js","sourceRoot":"","sources":["../../src/middlewares/authz.middleware.ts"],"names":[],"mappings":";;;;;;;;;AAAA,2CAA2F;AAKpF,IAAM,eAAe,GAArB,MAAM,eAAe;IACxB,GAAG,CAAC,GAAY,EAAE,GAAa,EAAE,IAAkB;QAC/C,OAAM;IACT,CAAC;CACL,CAAA;AAJY,eAAe;IAD3B,IAAA,mBAAU,GAAE;GACA,eAAe,CAI3B;AAJY,0CAAe"}

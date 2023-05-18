@@ -1,0 +1,1 @@
+{"version":3,"file":"index.js","sourceRoot":"","sources":["../../../src/services/rabbitmq/index.ts"],"names":[],"mappings":";;;;;;AAAA,sDAA0B;AAC1B,qCAAsC;AAE/B,MAAM,YAAY,GAAG,KAAK,IAAI,EAAE;IACnC,MAAM,UAAU,GAAoB,MAAM,iBAAI,CAAC,OAAO,CAAC,OAAO,CAAC,GAAG,CAAC,aAAa,CAAC,CAAA;IACjF,MAAM,IAAA,mBAAU,EAAC,UAAU,CAAC,CAAA;AAChC,CAAC,CAAA;AAHY,QAAA,YAAY,gBAGxB"}
