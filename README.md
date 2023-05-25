@@ -17,7 +17,7 @@ Bunun yanı sıra sıradan kullanıcılar için de canlı toplantı seçenekleri
 - [x] Kullanıcıların rollerini değiştirme
 - [x] Uygulama kullanıcılarının profillerini görüntüleme ve güncellemesi
 
-Buradan aşağısı, sadece sunucu tarafını ilgilendirmektedir. İstemci **repo**suna [gitmek için tıklayınız.](https://gitlab.com/saidtaylann/kegi-frontend)
+Projenin istemci **repo**suna [gitmek için tıklayınız.](https://gitlab.com/saidtaylann/kegi-frontend)
 
 ## Sunucuda Hangi Araçlar Kullanıldı?
 
@@ -32,3 +32,18 @@ Buradan aşağısı, sadece sunucu tarafını ilgilendirmektedir. İstemci **rep
 9. Socket.io: Client ile iletişim kurar.
 
 > **Uygulama birden çok bileşen ve servisten oluştuğu için uygulamayı indirip başlatmak zor olacaktır. Bu yüzden nasıl kurulduğu anlatılmamıştır**
+
+## Projeden Kareler
+
+1. Toplantı Ekranı
+   ![Toplantı ekranı](./images/main.png)
+2. Ekran Paylaşma
+   ![Ekran Paylaşma](./images/sharingScreen.png)
+3. Katılımcılar
+   ![Katılımcılar](./images/contextMenu.png)
+4. Sohbet
+   ![Sohbet](./images/chat.png)
+5. Mikrofon ve Kamera Kapatma
+   ![Mikrofon ve Kamera Kapatma](./images/closeCam&Mic.png)
+6. Toplantıdan Ayrılma
+   ![Ayrıl](./images/leave.png)
