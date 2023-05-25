@@ -35,15 +35,20 @@ Projenin istemci **repo**suna [gitmek için tıklayınız.](https://gitlab.com/s
 
 ## Projeden Kareler
 
-1. Toplantı Ekranı
-   ![Toplantı ekranı](./images/main.png)
-2. Ekran Paylaşma
-   ![Ekran Paylaşma](./images/sharingScreen.png)
-3. Katılımcılar
-   ![Katılımcılar](./images/contextMenu.png)
-4. Sohbet
-   ![Sohbet](./images/chat.png)
-5. Mikrofon ve Kamera Kapatma
-   ![Mikrofon ve Kamera Kapatma](./images/closeCam&Mic.png)
-6. Toplantıdan Ayrılma
-   ![Ayrıl](./images/leave.png)
+1. Toplantı Ekranı </br>
+   <img src="./images/main.png" width=50%>
+
+2. Ekran Paylaşma </br>
+   <img src="./images/sharingScreen.png" width=50%>
+
+3. Katılımcılar </br>
+   <img src="./images/contextMenu.png" width=50%>
+
+4. Sohbet </br>
+   <img src="./images/chat.png" width=50%>
+
+5. Mikrofon ve Kamera Kapatma </br>
+   <img src="./images/closeCam&Mic.png" width=50%>
+
+6. Toplantıdan Ayrılma </br>
+   <img src="./images/leave.png" width=50%>
