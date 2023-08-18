@@ -34,9 +34,6 @@ services:
 
   backend:
     image: registry.gitlab.com/saidtaylann/kegi-backend/backend:1.0.0
-    environment:
-      username: saidtaylann
-      password: haBi10gitlab.263
     env_file:
       - ./compose-envs/backend.env
     depends_on:
@@ -71,9 +68,6 @@ services:
 #      - kegi
   video-transporter:
     image: registry.gitlab.com/saidtaylann/kegi-backend/video-transporter:1.0.0
-    environment:
-      username: saidtaylann
-      password: haBi10gitlab.263
     ports:
       - 7001:7001
     networks:
@@ -83,9 +77,6 @@ services:
       
   screen-transporter:
     image: registry.gitlab.com/saidtaylann/kegi-backend/screen-transporter:1.0.0
-    environment:
-      username: saidtaylann
-      password: haBi10gitlab.263    
     ports:
       - 7002:7002
     networks:
