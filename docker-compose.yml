@@ -74,7 +74,8 @@ services:
 #    networks:
 #      - kegi
   video-transporter:
-    build: './services/videoTransporter'
+    image: video-transporter
+    build: './services/video-transporter'
     ports:
       - 7001:7001
     networks:
@@ -83,7 +84,8 @@ services:
       replicas: 3
       
   screen-transporter:
-    build: ./services/screenTransporter
+    image: screen-transporter
+    build: ./services/screen-transporter
     ports:
       - 7002:7002
     networks:
