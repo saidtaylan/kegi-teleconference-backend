@@ -33,7 +33,10 @@ services:
 #      - kegi
 
   backend:
-    build: ./backend
+    image: backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     restart: on-failure
     env_file:
       - ./compose-envs/backend.env
