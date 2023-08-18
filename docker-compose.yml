@@ -32,6 +32,24 @@ services:
 #    networks:
 #      - kegi
 
+  backend:
+    image: backend:1.0.0
+    build:
+      context: backend
+      dockerfile: Dockerfile
+    restart: on-failure
+    env_file:
+      - ./compose-envs/backend.env
+    depends_on:
+#      - rabbitmq
+      - database
+      - redis
+#    volumes:
+#      - backend:/usr/kegiStore/data
+    networks:
+      - kegi
+    deploy:
+      replicas: 3
 
 #  nginx:
 #    image: nginx:latest
@@ -55,6 +73,29 @@ services:
 #      - nest
 #    networks:
 #      - kegi
+  video-transporter:
+    image: video-transporter:1.0.0
+    build:
+      context: services/video-transporter
+      dockerfile: Dockerfile
+    ports:
+      - 7001:7001
+    networks:
+      - kegi
+    deploy:
+      replicas: 3
+      
+  screen-transporter:
+    image: screen-transporter:1.0.0
+    build:
+      context: services/screen-transporter
+      dockerfile: Dockerfile
+    ports:
+      - 7002:7002
+    networks:
+      - kegi
+    deploy:
+      replicas: 3
 
 
 networks:
