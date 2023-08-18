@@ -4,7 +4,7 @@ services:
     container_name: kegi-DB-compose
     image: postgres:14-alpine
     env_file:
-      - ./envs/services/postgres.env
+      - ./compose-envs/services/postgres.env
     volumes:
       - DB:/var/lib/postgresql/data/
     networks:
@@ -18,7 +18,7 @@ services:
     networks:
       - kegi
     env_file:
-      - ./envs/services/redis.env
+      - ./compose-envs/services/redis.env
     deploy:
       replicas: 1
 #  rabbitmq:
@@ -39,7 +39,7 @@ services:
     build: ./server
     restart: on-failure
     env_file:
-      - ./envs/backend.env
+      - ./compose-envs/backend.env
     depends_on:
 #      - rabbitmq
       - database
@@ -74,6 +74,7 @@ services:
 #    networks:
 #      - kegi
   video-transporter:
+    container_name: kegi-videoTransporter
     build: './services/videoTransporter'
     ports:
       - 7001:7001
@@ -83,6 +84,7 @@ services:
       replicas: 3
       
   screen-transporter:
+    container_name: kegi-screenTransporter
     build: ./services/screenTransporter
     ports:
       - 7002:7002
