@@ -1,24 +1,38 @@
-version: '3.11'
+version: "3.9"
 services:
   database:
     env_file:
       - ./compose-envs/services/postgres.env
     volumes:
-      - 'DB:/var/lib/postgresql/data/'
+      - DB:/var/lib/postgresql/data/
     networks:
       - kegi
     deploy:
       replicas: 1
+
   redis:
-    image: 'redis:7.0-alpine'
+    image: redis:7.0-alpine
     networks:
       - kegi
     env_file:
       - ./compose-envs/services/redis.env
     deploy:
       replicas: 1
+#  rabbitmq:
+#    container_name: kegi-rabbitmq
+#    image: rabbitmq:3-management-alpine
+#    restart: always
+#    env_file:
+#      - ./envs/rabbitmq.env
+#    ports:
+#      - 15672:15672
+#    volumes:
+#      - /usr/kegiStore/rabbitmq:/var/lib/rabbitmq
+#    networks:
+#      - kegi
+
   backend:
-    image: 'registry.gitlab.com/saidtaylann/kegi-backend/backend:1.0.0'
+    image: registry.gitlab.com/saidtaylann/kegi-backend/backend:1.0.0
     env_file:
       - ./compose-envs/backend.env
     depends_on:
@@ -28,25 +42,51 @@ services:
       - kegi
     deploy:
       replicas: 3
+
+#  nginx:
+#    image: nginx:latest
+#    container_name: kegi-nginx
+#    depends_on:
+#      - backend
+#      - redis
+#    networks:
+#      - database
+#      - kegi
+#    volumes:
+#      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+#    ports:
+#      - 80:80
+
+#  mailer-service:
+#    container_name: kegi-mailer-service
+#    build: ./services/mailer
+#    restart: on-failure
+#    depends_on:
+#      - nest
+#    networks:
+#      - kegi
   video-transporter:
-    image: 'registry.gitlab.com/saidtaylann/kegi-backend/video-transporter:1.0.0'
+    image: registry.gitlab.com/saidtaylann/kegi-backend/video-transporter:1.0.0
     ports:
-      - '7001:7001'
+      - 7001:7001
     networks:
       - kegi
     deploy:
       replicas: 3
+      
   screen-transporter:
-    image: 'registry.gitlab.com/saidtaylann/kegi-backend/screen-transporter:1.0.0'
+    image: registry.gitlab.com/saidtaylann/kegi-backend/screen-transporter:1.0.0
     ports:
-      - '7002:7002'
+      - 7002:7002
     networks:
       - kegi
     deploy:
       replicas: 3
+
+
 networks:
   kegi:
     driver: overlay
     attachable: true
 volumes:
-  DB: null
+  DB:
