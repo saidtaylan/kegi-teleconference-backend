@@ -6,15 +6,11 @@ services:
       - ./compose-envs/services/postgres.env
     volumes:
       - DB:/var/lib/postgresql/data/
-    networks:
-      - kegi
     deploy:
       replicas: 1
 
   redis:
     image: redis:7.0-alpine
-    networks:
-      - kegi
     env_file:
       - ./compose-envs/services/redis.env
     deploy:
@@ -39,8 +35,6 @@ services:
     depends_on:
       - database
       - redis
-    networks:
-      - kegi
     ports:
       - 3000:3000
     deploy:
@@ -72,8 +66,6 @@ services:
     image: registry.gitlab.com/saidtaylann/kegi-backend/video-transporter:1.0.0
     ports:
       - 7001:7001
-    networks:
-      - kegi
     deploy:
       replicas: 1
       
@@ -81,15 +73,9 @@ services:
     image: registry.gitlab.com/saidtaylann/kegi-backend/screen-transporter:1.0.0
     ports:
       - 7002:7002
-    networks:
-      - kegi
     deploy:
       replicas: 1
 
 
-networks:
-  kegi:
-    driver: overlay
-    attachable: true
 volumes:
   DB:
