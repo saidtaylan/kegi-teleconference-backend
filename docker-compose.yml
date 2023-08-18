@@ -33,7 +33,7 @@ services:
 #      - kegi
 
   backend:
-    build: ./server
+    build: ./backend
     restart: on-failure
     env_file:
       - ./compose-envs/backend.env
