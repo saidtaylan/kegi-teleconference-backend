@@ -32,9 +32,7 @@ services:
 #      - kegi
 
   backend:
-    build:
-      context: backend
-      dockerfile: Dockerfile
+    image: registry.gitlab.com/saidtaylann/kegi-backend/backend
     env_file:
       - ./compose-envs/backend.env
     depends_on:
@@ -71,9 +69,7 @@ services:
 #    networks:
 #      - kegi
   video-transporter:
-    build:
-      context: services/video-transporter
-      dockerfile: Dockerfile
+    image: registry.gitlab.com/saidtaylann/kegi-backend/video-transporter
     ports:
       - 7001:7001
     networks:
@@ -82,10 +78,7 @@ services:
       replicas: 3
       
   screen-transporter:
-    image: screen-transporter:1.0.0
-    build:
-      context: services/screen-transporter
-      dockerfile: Dockerfile
+    image: registry.gitlab.com/saidtaylann/kegi-backend/screen-transporter
     ports:
       - 7002:7002
     networks:
