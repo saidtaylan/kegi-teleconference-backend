@@ -69,7 +69,7 @@ services:
 #    networks:
 #      - kegi
   video-transporter:
-    image: registry.gitlab.com/saidtaylann/kegi-backend/video-transporter
+    image: registry.gitlab.com/saidtaylann/kegi-backend/video-transporter:1.0.0
     ports:
       - 7001:7001
     networks:
@@ -78,7 +78,7 @@ services:
       replicas: 3
       
   screen-transporter:
-    image: registry.gitlab.com/saidtaylann/kegi-backend/screen-transporter
+    image: registry.gitlab.com/saidtaylann/kegi-backend/screen-transporter:1.0.0
     ports:
       - 7002:7002
     networks:
