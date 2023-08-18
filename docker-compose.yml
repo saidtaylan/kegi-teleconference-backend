@@ -1,4 +1,4 @@
-version: "3.9"
+version: "3.11"
 services:
   database:
     container_name: kegi-DB-compose
@@ -9,6 +9,8 @@ services:
       - DB:/var/lib/postgresql/data/
     networks:
       - kegi
+    deploy:
+      replicas: 1
 
   redis:
     container_name: kegi-redis-compose
@@ -17,6 +19,8 @@ services:
       - kegi
     env_file:
       - ./envs/services/redis.env
+    deploy:
+      replicas: 1
 #  rabbitmq:
 #    container_name: kegi-rabbitmq
 #    image: rabbitmq:3-management-alpine
@@ -44,20 +48,22 @@ services:
 #      - backend:/usr/kegiStore/data
     networks:
       - kegi
+    deploy:
+      replicas: 3
 
-  nginx:
-    image: nginx:latest
-    container_name: kegi-nginx
-    depends_on:
-      - backend
-      - redis
-      - database
-    networks:
-      - kegi
-    volumes:
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
-    ports:
-      - 8080:8080
+#  nginx:
+#    image: nginx:latest
+#    container_name: kegi-nginx
+#    depends_on:
+#      - backend
+#      - redis
+#    networks:
+#      - database
+#      - kegi
+#    volumes:
+#      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+#    ports:
+#      - 80:80
 
 #  mailer-service:
 #    container_name: kegi-mailer-service
@@ -73,6 +79,8 @@ services:
       - 7001:7001
     networks:
       - kegi
+    deploy:
+      replicas: 3
       
   screen-transporter:
     build: ./services/screenTransporter
@@ -80,11 +88,13 @@ services:
       - 7002:7002
     networks:
       - kegi
+    deploy:
+      replicas: 3
 
 
 networks:
   kegi:
-    driver: bridge
-
+    driver: overlay
+    attachable: true
 volumes:
   DB:
