@@ -74,8 +74,9 @@ services:
 #    networks:
 #      - kegi
   video-transporter:
-    image: video-transporter
-    build: './services/video-transporter'
+    build:
+      context: services/video-transporter
+      dockerfile: Dockerfile
     ports:
       - 7001:7001
     networks:
@@ -84,8 +85,9 @@ services:
       replicas: 3
       
   screen-transporter:
-    image: screen-transporter
-    build: ./services/screen-transporter
+    build:
+      context: services/screen-transporter
+      dockerfile: Dockerfile
     ports:
       - 7002:7002
     networks:
