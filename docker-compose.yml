@@ -35,7 +35,7 @@ services:
   backend:
     image: backend
     build:
-      context: ./backend
+      context: backend
       dockerfile: Dockerfile
     restart: on-failure
     env_file:
@@ -74,6 +74,7 @@ services:
 #    networks:
 #      - kegi
   video-transporter:
+    image: video-transporter
     build:
       context: services/video-transporter
       dockerfile: Dockerfile
@@ -85,6 +86,7 @@ services:
       replicas: 3
       
   screen-transporter:
+    image: screen-transporter
     build:
       context: services/screen-transporter
       dockerfile: Dockerfile
