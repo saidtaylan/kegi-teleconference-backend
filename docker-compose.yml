@@ -44,7 +44,7 @@ services:
     ports:
       - 3000:3000
     deploy:
-      replicas: 3
+      replicas: 1
 
 #  nginx:
 #    image: nginx:latest
@@ -75,7 +75,7 @@ services:
     networks:
       - kegi
     deploy:
-      replicas: 3
+      replicas: 1
       
   screen-transporter:
     image: registry.gitlab.com/saidtaylann/kegi-backend/screen-transporter:1.0.0
@@ -84,7 +84,7 @@ services:
     networks:
       - kegi
     deploy:
-      replicas: 3
+      replicas: 1
 
 
 networks:
